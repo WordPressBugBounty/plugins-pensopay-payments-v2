@@ -334,9 +334,12 @@ class Pensopay_Payments_V2_Helpers_Subscription {
 
 	/**
 	 * Checks if Woocommerce Subscriptions is enabled or not
+	 *
+	 * The wcs_* function check also covers the subscriptions core bundled with other
+	 * plugins (e.g. WooPayments), which does not define the WC_Subscriptions class.
 	 */
 	public static function plugin_is_active(): bool {
-		return class_exists( 'WC_Subscriptions' ) && WC_Subscriptions::$name = 'subscription';
+		return class_exists( 'WC_Subscriptions' ) || function_exists( 'wcs_get_subscriptions' );
 	}
 
 	/**
@@ -383,6 +386,35 @@ class Pensopay_Payments_V2_Helpers_Subscription {
 		}
 
 		return [];
+	}
+
+	/**
+	 * Recurring total (major units) for an order that starts or changes subscriptions.
+	 *
+	 * Replaces the legacy WC_Subscriptions_Order::get_recurring_total(), deprecated since
+	 * WCS 2.0. Used when the order itself totals 0 (e.g. a free-trial signup), so the
+	 * gateway subscription is still created with the amount that will actually recur.
+	 *
+	 * @param WC_Order $order
+	 * @return float
+	 */
+	public static function get_recurring_total( $order ): float {
+		if ( self::is_subscription( $order ) ) {
+			return (float) $order->get_total();
+		}
+
+		if ( ! function_exists( 'wcs_get_subscriptions_for_order' ) ) {
+			return 0.0;
+		}
+
+		$total         = 0.0;
+		$subscriptions = wcs_get_subscriptions_for_order( $order, [ 'order_type' => [ 'parent', 'resubscribe', 'switch' ] ] );
+
+		foreach ( $subscriptions as $subscription ) {
+			$total += (float) $subscription->get_total();
+		}
+
+		return $total;
 	}
 
 	/**

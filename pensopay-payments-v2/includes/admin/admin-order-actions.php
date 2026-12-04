@@ -50,18 +50,12 @@ class Pensopay_Admin_Order_Actions extends Pensopay_Payments_V2_Abstract {
 				$order->set_payment_method_title( 'pensopay' );
 				$order->save();
 
-				// Append string to the order number to ensure that errors about "duplicate order numbers" are returned from the API.
-				add_filter( 'pensopay_payments_order_number_for_api', [ $this, 'make_api_order_number_unique' ], 5 );
-
 				$gateway        = new Pensopay_Payments_V2_Methods_Creditcard();
 				$transaction    = $gateway->process_payment( $order->get_id() );
 				$transaction_id = $transaction['response']->id;
 				$link           = $transaction['redirect'];
 				$order->set_transaction_id( $transaction_id );
 				$order->save();
-
-				// Remove filter from above.
-				remove_filter( 'pensopay_payments_order_number_for_api', [ $this, 'make_api_order_number_unique' ], 5 );
 			} else {
 				$transaction = new Pensopay_Api_Payment( $transaction_id );
 				$payment     = $transaction->maybe_load_transaction_from_cache( $transaction_id, true );
@@ -106,21 +100,6 @@ class Pensopay_Admin_Order_Actions extends Pensopay_Payments_V2_Abstract {
 //			pensopay_payments_add_admin_notice( sprintf( __( 'Payment link could not be created for order #%1$s. Error: %2$s', Pensopay_Payments_V2_Gateway::TEXT_DOMAIN ), $order->get_id(), $e->getMessage() ), 'error' );
 			return false;
 		}
-	}
-
-	/**
-	 * Filter to append a random string to the order number sent to the API.
-	 *
-	 * @param $api_order_number
-	 *
-	 * @return string
-	 */
-	public function make_api_order_number_unique( $api_order_number ): string {
-		if ( ! preg_match( '/-.{3,}$/', $api_order_number ) ) {
-			$api_order_number .= '-' . Pensopay_Payments_V2_Helper_Utility::create_random_string( 3 );
-		}
-
-		return $api_order_number;
 	}
 
 	public function admin_order_actions( $actions ) {

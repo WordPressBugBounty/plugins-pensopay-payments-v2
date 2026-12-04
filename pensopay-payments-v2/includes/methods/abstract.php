@@ -267,15 +267,28 @@ abstract class Pensopay_Payments_V2_Methods_Abstract extends WC_Payment_Gateway 
 		if ( ! $redirect || $needsChangedLink ) {
 			$response = new stdClass();
 
-//			if ( $needsChangedLink ) {
-				$this->_orderSuffix = '-' . rand( 10000, 99999 );
-//			}
+			$this->_orderSuffix = $this->needs_order_suffix( $order, $needsChangedLink )
+				? '-' . wp_rand( 10000, 99999 )
+				: '';
 
 			$transaction = Pensopay_Api_Transaction::from_order( $order );
 			$params      = Pensopay_Payments_V2_Helpers_Subscription::treat_order_as_subscription( $order ) ? $this->get_subscription_params( $order ) : $this->get_payment_params( $order );
 			$response    = $transaction->create( $params );
 
+			// Always store the order ID sent to pensopay so lookups never see a stale suffix from an earlier attempt.
+			// Persisted by the save in save_all_order_meta() below.
+			$gateway_order_id = $this->get_order_id( $order );
+			$order->update_meta_data( '_pensopay_gateway_order_id', $gateway_order_id );
+
 			Pensopay_Payments_V2_Helpers_Order::save_all_order_meta( $order, $response );
+
+			if ( '' !== $this->_orderSuffix ) {
+				$order->add_order_note( sprintf(
+					/* translators: %s: order id sent to pensopay */
+					__( 'pensopay payment created with order ID %s (payment method changed or a previous payment exists).', Pensopay_Payments_V2_Gateway::TEXT_DOMAIN ),
+					$gateway_order_id
+				) );
+			}
 
 			if ( ! Pensopay_Payments_V2_Helper_Utility::is_url( $response->link ) ) {
 				/* translators: %s: order id */
@@ -782,10 +795,30 @@ abstract class Pensopay_Payments_V2_Methods_Abstract extends WC_Payment_Gateway 
 		$target = Pensopay_Payments_V2_Helpers_Subscription::resolve_order_needing_payment( $order );
 
 		if ( $this->ensure_order_authorized( $target, $callback ) ) {
+			$amount = (int) Pensopay_Payments_V2_Helpers_Price::multiply_price( $target->get_total(), $target->get_currency() );
+
+			// Nothing due now (e.g. a free-trial signup without a sign-up fee): the gateway
+			// rejects 0-amount payments, and a rejected authorize() fails the order and throws.
+			// The mandate and subscription ids were already stored by ensure_order_authorized()
+			// above, so the first real charge happens through scheduled_subscription_payment().
+			if ( $amount <= 0 ) {
+				Pensopay_Payments_V2_Logger::log( sprintf(
+					'Skipping initial authorization for order #%d: no payment due (mandate %s stored).',
+					$target->get_id(),
+					$callback->id ?? 'unknown'
+				) );
+				$target->add_order_note(
+					__( 'No initial payment due (free trial). The payment mandate is stored and the first charge will be made at the next renewal.', Pensopay_Payments_V2_Gateway::TEXT_DOMAIN )
+				);
+				$target->save();
+
+				return $callback->subscription_id;
+			}
+
 			$transaction = Pensopay_Api_Transaction::from_order( $target );
 			$transaction->authorize(
 				$target->get_id(),
-				(int) Pensopay_Payments_V2_Helpers_Price::multiply_price( $target->get_total(), $target->get_currency() ),
+				$amount,
 				Pensopay_Payments_V2_Helper_Utility::is_option_enabled( $this->get_autocapture_setting( $target ) )
 			);
 			$target->save();
@@ -870,9 +903,12 @@ abstract class Pensopay_Payments_V2_Methods_Abstract extends WC_Payment_Gateway 
 	}
 
 	public function get_subscription_params( $order ) {
+		// A free-trial signup totals 0 now; create the gateway subscription with the amount that will recur.
+		$total = $order->get_total() > 0 ? $order->get_total() : Pensopay_Payments_V2_Helpers_Subscription::get_recurring_total( $order );
+
 		$params = array(
 			'reference'    => $this->get_order_id( $order ),
-			'amount'       => (int) Pensopay_Payments_V2_Helpers_Price::multiply_price( $order->get_total() > 0 ? $order->get_total() : WC_Subscriptions_Order::get_recurring_total( $order ), $order->get_currency() ),
+			'amount'       => (int) Pensopay_Payments_V2_Helpers_Price::multiply_price( $total, $order->get_currency() ),
 			'currency'     => $this->get_currency( $order ),
 			'description'  => $this->get_order_id( $order ),
 			'testmode'     => Pensopay_Payments_V2_Helper_Utility::is_testmode(),
@@ -883,9 +919,10 @@ abstract class Pensopay_Payments_V2_Methods_Abstract extends WC_Payment_Gateway 
 			'variables'    => self::get_variables( $order ),
 		);
 
-		if ( class_exists( 'WC_Subscription' ) && $order instanceof WC_Subscription ) {
-			$params['amount'] = $params['amount'] ?: 1;
-		}
+		// Never create a gateway subscription for 0: fall back to a nominal 1 minor unit, as a
+		// payment-method change on a WC_Subscription always has (the recurring total can still
+		// be 0, e.g. a fully discounted subscription).
+		$params['amount'] = $params['amount'] ?: 1;
 
 		return apply_filters(
 			'pensopay_payments_subscription_params',
@@ -1083,6 +1120,24 @@ abstract class Pensopay_Payments_V2_Methods_Abstract extends WC_Payment_Gateway 
 	public function set_payment_link_facilitator( $order, $facilitator ) {
 		$order->update_meta_data( '_pensopay_payment_facilitator', $facilitator );
 		$order->save();
+	}
+
+	/**
+	 * A suffix is only needed when pensopay already has (or may have) a payment
+	 * using this order number: the customer switched payment method after a link
+	 * was created, or the order already has a gateway payment from an earlier attempt.
+	 *
+	 * @param WC_Order $order
+	 * @param bool     $needs_changed_link
+	 *
+	 * @return bool
+	 */
+	private function needs_order_suffix( $order, bool $needs_changed_link ): bool {
+		if ( $needs_changed_link ) {
+			return true;
+		}
+
+		return (bool) ( $order->get_transaction_id() ?: $order->get_meta( '_pensopay_payment_id' ) );
 	}
 
 	/**

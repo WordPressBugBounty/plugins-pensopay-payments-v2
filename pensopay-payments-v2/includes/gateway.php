@@ -90,8 +90,7 @@ class Pensopay_Payments_V2_Gateway extends Pensopay_Payments_V2_Abstract {
 		$methods[] = 'Pensopay_Payments_V2_Methods_Viabill';
 		$methods[] = 'Pensopay_Payments_V2_Methods_Mobilepay';
 		$methods[] = 'Pensopay_Payments_V2_Methods_Anyday';
-//        $methods[] = 'Pensopay_Payments_V2_Methods_Klarna';
-        $methods[] = 'Pensopay_Payments_V2_Methods_StripeKlarna';
+		$methods[] = 'Pensopay_Payments_V2_Methods_Klarna';
         $methods[] = 'Pensopay_Payments_V2_Methods_StripeIdeal';
 		$methods[] = 'Pensopay_Payments_V2_Methods_Swish';
 		$methods[] = 'Pensopay_Payments_V2_Methods_ApplePay';
@@ -185,7 +184,6 @@ class Pensopay_Payments_V2_Gateway extends Pensopay_Payments_V2_Abstract {
 		require_once PPV2_PATH . '/includes/methods/mobilepay.php';
 		require_once PPV2_PATH . '/includes/methods/anyday.php';
 		require_once PPV2_PATH . '/includes/methods/klarna.php';
-		require_once PPV2_PATH . '/includes/methods/stripe-klarna.php';
 		require_once PPV2_PATH . '/includes/methods/stripe-ideal.php';
 		require_once PPV2_PATH . '/includes/methods/swish.php';
 		require_once PPV2_PATH . '/includes/methods/applepay.php';

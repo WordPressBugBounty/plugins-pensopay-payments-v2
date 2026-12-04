@@ -4,7 +4,7 @@ Tags: gateway, woocommerce, pensopay, payment, psp
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.9
+Stable tag: 2.1.10
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,13 @@ General:
 2. WooCommerce >= 8.2
 
 == Changelog ==
+= 2.1.10 =
+* Feature: Klarna (direct) and Klarna via Stripe are combined under the same method
+* Fix: Order IDs sent to pensopay no longer get a random suffix unless the customer changed payment method or the order already has a payment.
+* Fix: Signing up for a subscription with a free trial no longer fails. The card is saved without a charge, and the first payment is taken when the trial ends.
+* Fix: A subscription renewal with nothing to pay (e.g. a 100% coupon) is marked paid instead of being sent to pensopay as a 0 payment.
+* Fix: Compatibility with newer WooCommerce Subscriptions versions (removed use of deprecated subscription functions).
+
 = 2.1.9 =
 * Added: Pensopay subscription ID field to subscription orders. 
 * Fix: General security updates

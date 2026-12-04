@@ -1,23 +1,21 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pensopay Payments v2\n"
-"Report-Msgid-Bugs-To: https://github.com/pensopay/pensopay-woocommerce/"
-"issues\n"
-"POT-Creation-Date: 2026-08-26T10:22:47+00:00\n"
-"PO-Revision-Date: 2026-06-18 09:32+0200\n"
+"Report-Msgid-Bugs-To: https://github.com/pensopay/pensopay-woocommerce/issues\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: da_DK\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-26T07:29:41+00:00\n"
+"PO-Revision-Date: 2026-11-30T11:55:50+00:00\n"
+"Language: da_DK\n"
 "X-Generator: Poedit 3.9\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: pensopay.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: tests/node_modules\n"
@@ -34,11 +32,8 @@ msgstr "http://wordpress.org/plugins/pensopay/"
 
 #. Description of the plugin
 #: pensopay.php:6
-msgid ""
-"Integrates your pensopay v2 payment gateway into your WooCommerce "
-"installation."
-msgstr ""
-"Integrerer din pensopay v2 betalingsgateway i din WooCommerce-installation."
+msgid "Integrates your pensopay v2 payment gateway into your WooCommerce installation."
+msgstr "Integrerer din pensopay v2 betalingsgateway i din WooCommerce-installation."
 
 #. Author of the plugin
 #: pensopay.php:8
@@ -51,18 +46,18 @@ msgid "https://pensopay.com/"
 msgstr "https://pensopay.com/"
 
 #. translators: %s: order id
-#: includes/admin/admin-order-actions.php:81
+#: includes/admin/admin-order-actions.php:77
 #, php-format
 msgid "Invalid payment link received from API for order #%s"
 msgstr "Ugyldig callback body vedr. ordre #%s"
 
 #. translators: %s: payment link
-#: includes/admin/admin-order-actions.php:94
+#: includes/admin/admin-order-actions.php:90
 #, php-format
 msgid "Payment link manually created from backend: %s"
 msgstr "Et betalingslink blev manuelt oprettet fra backenden: %s"
 
-#: includes/admin/admin-order-actions.php:125
+#: includes/admin/admin-order-actions.php:106
 #: includes/admin/order-table/order-table-transaction-data.php:121
 #: includes/admin/order-table/order-table-transaction-data.php:134
 msgid "pensopay: Create payment link"
@@ -72,38 +67,43 @@ msgstr "pensopay: Opret betalingslink"
 msgid "Payment"
 msgstr "Betaling"
 
-#: includes/admin/panel.php:70 includes/admin/panel.php:76
+#: includes/admin/panel.php:70
+#: includes/admin/panel.php:76
 msgid "pensopay Payment"
 msgstr "pensopay betaling"
 
 #: includes/admin/panel.php:136
-msgid ""
-"Note! Refunding the order like this will refund the entire order. If you "
-"want to refund partially or specific items, use the refund button on the "
-"bottom of the items list. Do you want to refund the entire order?"
-msgstr ""
-"OBS! Refundering af ordren på denne måde refunderer hele ordren. Hvis du vil "
-"refundere delvist eller specifikke varer, skal du bruge refusionsknappen "
-"nederst på varelisten. Ønsker du at refundere hele ordren?"
+msgid "Note! Refunding the order like this will refund the entire order. If you want to refund partially or specific items, use the refund button on the bottom of the items list. Do you want to refund the entire order?"
+msgstr "OBS! Refundering af ordren på denne måde refunderer hele ordren. Hvis du vil refundere delvist eller specifikke varer, skal du bruge refusionsknappen nederst på varelisten. Ønsker du at refundere hele ordren?"
 
 #: includes/admin/pensopay-settings.php:17
 msgid "General Settings"
 msgstr "Indstillinger"
 
 #: includes/admin/pensopay-settings.php:20
-#: includes/emails/types/payment-link.php:90 includes/methods/anyday.php:34
-#: includes/methods/applepay.php:43 includes/methods/googlepay.php:43
-#: includes/methods/klarna.php:35 includes/methods/mobilepay.php:34
-#: includes/methods/multibanco.php:34 includes/methods/paypal.php:34
+#: includes/emails/types/payment-link.php:92
+#: includes/methods/anyday.php:34
+#: includes/methods/applepay.php:43
+#: includes/methods/googlepay.php:43
+#: includes/methods/klarna.php:34
+#: includes/methods/mobilepay.php:34
+#: includes/methods/multibanco.php:34
+#: includes/methods/paypal.php:34
 #: includes/methods/stripe-bancontact.php:34
-#: includes/methods/stripe-billie.php:34 includes/methods/stripe-blik.php:34
-#: includes/methods/stripe-ideal.php:43 includes/methods/stripe-kakaopay.php:34
-#: includes/methods/stripe-klarna.php:43 includes/methods/stripe-mbway.php:34
-#: includes/methods/stripe-naverpay.php:34 includes/methods/stripe-payco.php:34
+#: includes/methods/stripe-billie.php:34
+#: includes/methods/stripe-blik.php:34
+#: includes/methods/stripe-ideal.php:43
+#: includes/methods/stripe-kakaopay.php:34
+#: includes/methods/stripe-mbway.php:34
+#: includes/methods/stripe-naverpay.php:34
+#: includes/methods/stripe-payco.php:34
 #: includes/methods/stripe-przelewy24.php:34
-#: includes/methods/stripe-sepa.php:34 includes/methods/stripe-twint.php:34
-#: includes/methods/swish.php:34 includes/methods/viabill.php:34
-#: includes/methods/vippsepayment.php:34 includes/methods/vippspsp.php:34
+#: includes/methods/stripe-sepa.php:34
+#: includes/methods/stripe-twint.php:34
+#: includes/methods/swish.php:34
+#: includes/methods/viabill.php:34
+#: includes/methods/vippsepayment.php:34
+#: includes/methods/vippspsp.php:34
 msgid "Enable/Disable"
 msgstr "Aktiver/Deaktiver"
 
@@ -126,12 +126,8 @@ msgid "Private Key"
 msgstr "Privat nøgle (Private key)"
 
 #: includes/admin/pensopay-settings.php:36
-msgid ""
-"<span style=\"color:red;font-weight:bold;\">NOTICE: WHEN TEST PAYMENTS ARE "
-"ENABLED, LIVE PAYMENTS WILL NOT WORK</span>"
-msgstr ""
-"<span style=\"color:red;font-weight:bold;\">VIGTIGT: NÅR TESTBETALINGER ER "
-"AKTIVT, SÅ VIRKER LIVE BETALINGER IKKE</span>"
+msgid "<span style=\"color:red;font-weight:bold;\">NOTICE: WHEN TEST PAYMENTS ARE ENABLED, LIVE PAYMENTS WILL NOT WORK</span>"
+msgstr "<span style=\"color:red;font-weight:bold;\">VIGTIGT: NÅR TESTBETALINGER ER AKTIVT, SÅ VIRKER LIVE BETALINGER IKKE</span>"
 
 #: includes/admin/pensopay-settings.php:40
 msgid "Enable test mode"
@@ -154,35 +150,55 @@ msgstr ""
 msgid "Appearance"
 msgstr "Design"
 
-#: includes/admin/pensopay-settings.php:56 includes/methods/anyday.php:40
-#: includes/methods/applepay.php:49 includes/methods/googlepay.php:49
-#: includes/methods/klarna.php:41 includes/methods/mobilepay.php:40
-#: includes/methods/multibanco.php:40 includes/methods/paypal.php:40
+#: includes/admin/pensopay-settings.php:56
+#: includes/methods/anyday.php:40
+#: includes/methods/applepay.php:49
+#: includes/methods/googlepay.php:49
+#: includes/methods/klarna.php:40
+#: includes/methods/mobilepay.php:40
+#: includes/methods/multibanco.php:40
+#: includes/methods/paypal.php:40
 #: includes/methods/stripe-bancontact.php:40
-#: includes/methods/stripe-billie.php:40 includes/methods/stripe-blik.php:40
-#: includes/methods/stripe-ideal.php:49 includes/methods/stripe-kakaopay.php:40
-#: includes/methods/stripe-klarna.php:49 includes/methods/stripe-mbway.php:40
-#: includes/methods/stripe-naverpay.php:40 includes/methods/stripe-payco.php:40
+#: includes/methods/stripe-billie.php:40
+#: includes/methods/stripe-blik.php:40
+#: includes/methods/stripe-ideal.php:49
+#: includes/methods/stripe-kakaopay.php:40
+#: includes/methods/stripe-mbway.php:40
+#: includes/methods/stripe-naverpay.php:40
+#: includes/methods/stripe-payco.php:40
 #: includes/methods/stripe-przelewy24.php:40
-#: includes/methods/stripe-sepa.php:40 includes/methods/stripe-twint.php:40
-#: includes/methods/swish.php:40 includes/methods/viabill.php:40
-#: includes/methods/vippsepayment.php:40 includes/methods/vippspsp.php:40
+#: includes/methods/stripe-sepa.php:40
+#: includes/methods/stripe-twint.php:40
+#: includes/methods/swish.php:40
+#: includes/methods/viabill.php:40
+#: includes/methods/vippsepayment.php:40
+#: includes/methods/vippspsp.php:40
 msgid "Title"
 msgstr "Titel"
 
-#: includes/admin/pensopay-settings.php:58 includes/methods/anyday.php:42
-#: includes/methods/applepay.php:51 includes/methods/googlepay.php:51
-#: includes/methods/klarna.php:43 includes/methods/mobilepay.php:42
-#: includes/methods/multibanco.php:42 includes/methods/paypal.php:42
+#: includes/admin/pensopay-settings.php:58
+#: includes/methods/anyday.php:42
+#: includes/methods/applepay.php:51
+#: includes/methods/googlepay.php:51
+#: includes/methods/klarna.php:42
+#: includes/methods/mobilepay.php:42
+#: includes/methods/multibanco.php:42
+#: includes/methods/paypal.php:42
 #: includes/methods/stripe-bancontact.php:42
-#: includes/methods/stripe-billie.php:42 includes/methods/stripe-blik.php:42
-#: includes/methods/stripe-ideal.php:51 includes/methods/stripe-kakaopay.php:42
-#: includes/methods/stripe-klarna.php:51 includes/methods/stripe-mbway.php:42
-#: includes/methods/stripe-naverpay.php:42 includes/methods/stripe-payco.php:42
+#: includes/methods/stripe-billie.php:42
+#: includes/methods/stripe-blik.php:42
+#: includes/methods/stripe-ideal.php:51
+#: includes/methods/stripe-kakaopay.php:42
+#: includes/methods/stripe-mbway.php:42
+#: includes/methods/stripe-naverpay.php:42
+#: includes/methods/stripe-payco.php:42
 #: includes/methods/stripe-przelewy24.php:42
-#: includes/methods/stripe-sepa.php:42 includes/methods/stripe-twint.php:42
-#: includes/methods/swish.php:42 includes/methods/viabill.php:42
-#: includes/methods/vippsepayment.php:42 includes/methods/vippspsp.php:42
+#: includes/methods/stripe-sepa.php:42
+#: includes/methods/stripe-twint.php:42
+#: includes/methods/swish.php:42
+#: includes/methods/viabill.php:42
+#: includes/methods/vippsepayment.php:42
+#: includes/methods/vippspsp.php:42
 msgid "This controls the title which the user sees during checkout."
 msgstr ""
 
@@ -190,35 +206,55 @@ msgstr ""
 msgid "Credit Card"
 msgstr "Betalingskort"
 
-#: includes/admin/pensopay-settings.php:63 includes/methods/anyday.php:47
-#: includes/methods/applepay.php:56 includes/methods/googlepay.php:56
-#: includes/methods/klarna.php:48 includes/methods/mobilepay.php:47
-#: includes/methods/multibanco.php:47 includes/methods/paypal.php:47
+#: includes/admin/pensopay-settings.php:63
+#: includes/methods/anyday.php:47
+#: includes/methods/applepay.php:56
+#: includes/methods/googlepay.php:56
+#: includes/methods/klarna.php:47
+#: includes/methods/mobilepay.php:47
+#: includes/methods/multibanco.php:47
+#: includes/methods/paypal.php:47
 #: includes/methods/stripe-bancontact.php:47
-#: includes/methods/stripe-billie.php:47 includes/methods/stripe-blik.php:47
-#: includes/methods/stripe-ideal.php:56 includes/methods/stripe-kakaopay.php:47
-#: includes/methods/stripe-klarna.php:56 includes/methods/stripe-mbway.php:47
-#: includes/methods/stripe-naverpay.php:47 includes/methods/stripe-payco.php:47
+#: includes/methods/stripe-billie.php:47
+#: includes/methods/stripe-blik.php:47
+#: includes/methods/stripe-ideal.php:56
+#: includes/methods/stripe-kakaopay.php:47
+#: includes/methods/stripe-mbway.php:47
+#: includes/methods/stripe-naverpay.php:47
+#: includes/methods/stripe-payco.php:47
 #: includes/methods/stripe-przelewy24.php:47
-#: includes/methods/stripe-sepa.php:47 includes/methods/stripe-twint.php:47
-#: includes/methods/swish.php:47 includes/methods/viabill.php:47
-#: includes/methods/vippsepayment.php:47 includes/methods/vippspsp.php:47
+#: includes/methods/stripe-sepa.php:47
+#: includes/methods/stripe-twint.php:47
+#: includes/methods/swish.php:47
+#: includes/methods/viabill.php:47
+#: includes/methods/vippsepayment.php:47
+#: includes/methods/vippspsp.php:47
 msgid "Description"
 msgstr "Beskrivelse"
 
-#: includes/admin/pensopay-settings.php:65 includes/methods/anyday.php:49
-#: includes/methods/applepay.php:58 includes/methods/googlepay.php:58
-#: includes/methods/klarna.php:50 includes/methods/mobilepay.php:49
-#: includes/methods/multibanco.php:49 includes/methods/paypal.php:49
+#: includes/admin/pensopay-settings.php:65
+#: includes/methods/anyday.php:49
+#: includes/methods/applepay.php:58
+#: includes/methods/googlepay.php:58
+#: includes/methods/klarna.php:49
+#: includes/methods/mobilepay.php:49
+#: includes/methods/multibanco.php:49
+#: includes/methods/paypal.php:49
 #: includes/methods/stripe-bancontact.php:49
-#: includes/methods/stripe-billie.php:49 includes/methods/stripe-blik.php:49
-#: includes/methods/stripe-ideal.php:58 includes/methods/stripe-kakaopay.php:49
-#: includes/methods/stripe-klarna.php:58 includes/methods/stripe-mbway.php:49
-#: includes/methods/stripe-naverpay.php:49 includes/methods/stripe-payco.php:49
+#: includes/methods/stripe-billie.php:49
+#: includes/methods/stripe-blik.php:49
+#: includes/methods/stripe-ideal.php:58
+#: includes/methods/stripe-kakaopay.php:49
+#: includes/methods/stripe-mbway.php:49
+#: includes/methods/stripe-naverpay.php:49
+#: includes/methods/stripe-payco.php:49
 #: includes/methods/stripe-przelewy24.php:49
-#: includes/methods/stripe-sepa.php:49 includes/methods/stripe-twint.php:49
-#: includes/methods/swish.php:49 includes/methods/viabill.php:49
-#: includes/methods/vippsepayment.php:49 includes/methods/vippspsp.php:49
+#: includes/methods/stripe-sepa.php:49
+#: includes/methods/stripe-twint.php:49
+#: includes/methods/swish.php:49
+#: includes/methods/viabill.php:49
+#: includes/methods/vippsepayment.php:49
+#: includes/methods/vippspsp.php:49
 msgid "This controls the description which the user sees during checkout."
 msgstr ""
 
@@ -231,9 +267,7 @@ msgid "Credit card icons"
 msgstr "Kort ikoner"
 
 #: includes/admin/pensopay-settings.php:72
-msgid ""
-"Choose the card icons you wish to show next to the pensopay payment option "
-"in your shop."
+msgid "Choose the card icons you wish to show next to the pensopay payment option in your shop."
 msgstr ""
 
 #: includes/admin/pensopay-settings.php:76
@@ -245,8 +279,7 @@ msgid "Credit card icons maximum height"
 msgstr "Maximumhøjde på kort ikonerne"
 
 #: includes/admin/pensopay-settings.php:84
-msgid ""
-"Set the maximum pixel height of the credit card icons shown on the frontend."
+msgid "Set the maximum pixel height of the credit card icons shown on the frontend."
 msgstr ""
 
 #: includes/admin/pensopay-settings.php:89
@@ -266,14 +299,10 @@ msgid "Text on statement"
 msgstr "Text on statement"
 
 #: includes/admin/pensopay-settings.php:113
-msgid ""
-"Text that will appear on the customer's bank statement. Max 22 characters, "
-"printable ASCII only."
+msgid "Text that will appear on the customer's bank statement. Max 22 characters, printable ASCII only."
 msgstr ""
-"Tekst som vises på kortholderens kontoudtog. Indtast kun en værdi hvis "
-"nødvendigt.\n"
-"Max. 22 ASCII karakterer. Det understøttes for nuværende kun med indløsning "
-"hos Clearhaus."
+"Tekst som vises på kortholderens kontoudtog. Indtast kun en værdi hvis nødvendigt.\n"
+"Max. 22 ASCII karakterer. Det understøttes for nuværende kun med indløsning hos Clearhaus."
 
 #: includes/admin/pensopay-settings.php:121
 msgid "Payment methods"
@@ -308,23 +337,15 @@ msgid "Virtual products"
 msgstr "Virtuelle produkter"
 
 #: includes/admin/pensopay-settings.php:145
-msgid ""
-"Automatically capture payments on virtual products. If the order contains "
-"both physical and virtual products, this setting will be overwritten by the "
-"default setting above."
-msgstr ""
-"Træk automatisk betaling for virtuelle produkter. Hvis ordren indeholder "
-"både fysiske og virtuelle produkter, vil denne indstilling blive overskrevet "
-"af standard-indstillingen ovenfor."
+msgid "Automatically capture payments on virtual products. If the order contains both physical and virtual products, this setting will be overwritten by the default setting above."
+msgstr "Træk automatisk betaling for virtuelle produkter. Hvis ordren indeholder både fysiske og virtuelle produkter, vil denne indstilling blive overskrevet af standard-indstillingen ovenfor."
 
 #: includes/admin/pensopay-settings.php:149
 msgid "Capture payment on order completion"
 msgstr "Træk betaling ved ordreafslutning"
 
 #: includes/admin/pensopay-settings.php:152
-msgid ""
-"When enabled payments will automatically be captured when order state is set "
-"to \"Complete\"."
+msgid "When enabled payments will automatically be captured when order state is set to \"Complete\"."
 msgstr ""
 
 #: includes/admin/pensopay-settings.php:157
@@ -332,11 +353,7 @@ msgid "Complete order on capture callbacks"
 msgstr "Markér ordre som gennemført ved capture callback"
 
 #: includes/admin/pensopay-settings.php:160
-msgid ""
-"When enabled, an order will be automatically completed when capture "
-"callbacks are sent to WooCommerce. Callbacks are sent by Pensopay when the "
-"payment is captured from either the shop or the Pensopay manager. Keep "
-"disabled to manually complete orders. "
+msgid "When enabled, an order will be automatically completed when capture callbacks are sent to WooCommerce. Callbacks are sent by Pensopay when the payment is captured from either the shop or the Pensopay manager. Keep disabled to manually complete orders. "
 msgstr ""
 
 #: includes/admin/pensopay-settings.php:169
@@ -348,9 +365,7 @@ msgid "Enable Caching"
 msgstr ""
 
 #: includes/admin/pensopay-settings.php:174
-msgid ""
-"Caches transaction data to improve application and web-server performance. "
-"<strong>Recommended.</strong>"
+msgid "Caches transaction data to improve application and web-server performance. <strong>Recommended.</strong>"
 msgstr ""
 
 #: includes/admin/pensopay-settings.php:179
@@ -359,12 +374,8 @@ msgid "Cache Expiration"
 msgstr "Cache-udløb"
 
 #: includes/admin/pensopay-settings.php:182
-msgid ""
-"<strong>Time in seconds</strong> for how long a transaction should be "
-"cached. <strong>Default: 604800 (7 days).</strong>"
-msgstr ""
-"<strong>Angiv antal sekunder</strong> en transaktion skal være cached. "
-"<strong> Standard: 604800 (7 dage)</strong>"
+msgid "<strong>Time in seconds</strong> for how long a transaction should be cached. <strong>Default: 604800 (7 days).</strong>"
+msgstr "<strong>Angiv antal sekunder</strong> en transaktion skal være cached. <strong> Standard: 604800 (7 dage)</strong>"
 
 #: includes/admin/pensopay-settings.php:187
 msgid "Logging"
@@ -387,269 +398,301 @@ msgid "Complete renewal orders"
 msgstr "Gennemfør fornyelsesordrer"
 
 #: includes/admin/pensopay-settings.php:207
-msgid ""
-"Automatically mark a renewal order as complete on successful recurring "
-"payments."
-msgstr ""
-"Automatisk markér fornyelsesordrer som gennemført ved successfuld betaling"
+msgid "Automatically mark a renewal order as complete on successful recurring payments."
+msgstr "Automatisk markér fornyelsesordrer som gennemført ved successfuld betaling"
 
-#: includes/emails/types/payment-link.php:9
+#: includes/emails/types/payment-link.php:11
 msgid "Payment link created"
 msgstr "Betalingslink oprettet"
 
-#: includes/emails/types/payment-link.php:10
+#: includes/emails/types/payment-link.php:12
 msgid "This e-mail is sent upon manual payment link creation by a shop admin."
 msgstr ""
 
-#: includes/emails/types/payment-link.php:92
+#: includes/emails/types/payment-link.php:94
 msgid "Enable this email notification"
 msgstr "Aktivér denne email-notifikation"
 
-#: includes/emails/types/payment-link.php:96
+#: includes/emails/types/payment-link.php:98
 msgid "Subject"
 msgstr "Emne"
 
 #. translators: %s: list of placeholders
-#: includes/emails/types/payment-link.php:100
-#: includes/emails/types/payment-link.php:109
+#: includes/emails/types/payment-link.php:102
+#: includes/emails/types/payment-link.php:111
 #, php-format
 msgid "Available placeholders: %s"
 msgstr "Tilgængelige pladsholdere: %s"
 
-#: includes/emails/types/payment-link.php:105
+#: includes/emails/types/payment-link.php:107
 msgid "Email heading"
 msgstr "E-mailens overskrift"
 
-#: includes/emails/types/payment-link.php:114
+#: includes/emails/types/payment-link.php:116
 msgid "Email type"
 msgstr "E-mail type"
 
-#: includes/emails/types/payment-link.php:116
+#: includes/emails/types/payment-link.php:118
 msgid "Choose which format of email to send."
 msgstr ""
 
-#: includes/emails/types/payment-link.php:132
+#: includes/emails/types/payment-link.php:134
 msgid "Payment link for your order ({order_number})"
 msgstr "Link til betaling af din ordre ({order_number})"
 
-#: includes/emails/types/payment-link.php:142
+#: includes/emails/types/payment-link.php:144
 msgid "This is your payment link"
 msgstr "Dette er dit betalingslink"
 
-#: includes/gateway.php:134
+#: includes/gateway.php:137
 msgid "View Documentation"
 msgstr "Vis dokumentation"
 
-#: includes/gateway.php:135
+#: includes/gateway.php:138
 msgid "Docs"
 msgstr "Dokumenter"
 
-#: includes/gateway.php:139
+#: includes/gateway.php:142
 msgid "Open a support request at wordpress.org"
 msgstr "Åbn en supportanmodning på wordpress.org"
 
-#: includes/gateway.php:140
+#: includes/gateway.php:143
 msgid "Support"
 msgstr "Support"
 
-#: includes/gateway.php:157
+#: includes/gateway.php:160
 msgid "View pensopay settings"
 msgstr "Se pensopay-indstillinger"
 
-#: includes/gateway.php:158
+#: includes/gateway.php:161
 msgid "Settings"
 msgstr "Indstillinger"
 
 #. translators: %1: woocommerce version
-#: includes/gateway.php:252
+#: includes/gateway.php:254
 #, php-format
-msgid ""
-"pensopay requires WooCommerce %1$s or greater to be installed and active."
+msgid "pensopay requires WooCommerce %1$s or greater to be installed and active."
 msgstr ""
 
-#: includes/gateway/api.php:96
+#: includes/gateway/api.php:93
 msgid "Pensopay API is not available"
 msgstr "pensopay API er utilgængeligt"
 
 #. translators: 1: HTTP status code, 2: raw response detail
-#: includes/gateway/api.php:152
+#: includes/gateway/api.php:149
 #, php-format
 msgid "pensopay API request failed (HTTP %1$s): %2$s"
 msgstr ""
 
 #. translators: %s: gateway payment state
-#: includes/gateway/types/payment.php:77
+#: includes/gateway/types/payment.php:74
 #, php-format
 msgid "gateway state: %s"
 msgstr ""
 
 #. translators: %d: order id
-#: includes/gateway/types/subscription.php:99
+#: includes/gateway/types/subscription.php:100
 #, php-format
-msgid ""
-"Cannot authorize subscription renewal for order #%d: no pensopay "
-"subscription id could be resolved (order, subscription, parent order, or "
-"gateway)."
+msgid "Cannot authorize subscription renewal for order #%d: no pensopay subscription id could be resolved (order, subscription, parent order, or gateway)."
 msgstr ""
 
 #. translators: %d: order id
-#: includes/gateway/types/subscription.php:135
+#: includes/gateway/types/subscription.php:136
 #, php-format
 msgid "Failed to authorize subscription payment for order #%d."
 msgstr ""
 
 #. translators: 1: gateway payment state, 2: gateway payment id, 3: decline reason
-#: includes/gateway/types/subscription.php:198
+#: includes/gateway/types/subscription.php:191
 #, php-format
-msgid ""
-"Subscription renewal declined by the acquirer (state: %1$s). Payment ID: "
-"%2$s. Reason: %3$s"
-msgstr ""
-"Abonnementsfornyelsen blev afvist af indløseren (status: %1$s). Betalings-"
-"ID: %2$s. Årsag: %3$s"
+msgid "Subscription renewal declined by the acquirer (state: %1$s). Payment ID: %2$s. Reason: %3$s"
+msgstr "Abonnementsfornyelsen blev afvist af indløseren (status: %1$s). Betalings-ID: %2$s. Årsag: %3$s"
 
-#: includes/gateway/types/subscription.php:201
+#: includes/gateway/types/subscription.php:194
 msgid "no reason given by the acquirer"
 msgstr "ingen årsag oplyst af indløseren"
 
-#: includes/gateway/types/subscription.php:229
+#: includes/gateway/types/subscription.php:219
 msgid "Subscription payment authorized successfully"
 msgstr "Abonnementsbetaling autoriseret"
 
-#: includes/gateway/types/subscription.php:237
-#: includes/methods/abstract.php:507 includes/methods/abstract.php:598
+#: includes/gateway/types/subscription.php:227
+#: includes/methods/abstract.php:758
+#: includes/methods/abstract.php:846
 msgid "Payment completed."
 msgstr ""
 
 #. translators: 1: gateway payment state, 2: gateway payment id
-#: includes/gateway/types/subscription.php:256
+#: includes/gateway/types/subscription.php:242
 #, php-format
-msgid ""
-"Renewal payment created, awaiting confirmation from pensopay (state: %1$s). "
-"Payment ID: %2$s"
-msgstr ""
-"Fornyelsesbetaling oprettet, afventer bekræftelse fra pensopay (status: "
-"%1$s). Betalings-ID: %2$s"
+msgid "Renewal payment created, awaiting confirmation from pensopay (state: %1$s). Payment ID: %2$s"
+msgstr "Fornyelsesbetaling oprettet, afventer bekræftelse fra pensopay (status: %1$s). Betalings-ID: %2$s"
 
-#: includes/gateway/types/transaction.php:47
+#: includes/gateway/types/transaction.php:49
 msgid "Transaction ID cannot be empty"
 msgstr "Transaktions ID’et må ikke være tomt"
 
-#: includes/helpers/localization.php:272
+#: includes/helpers/localization.php:288
+msgid "Payment method"
+msgstr "Betalingsmetode"
+
+#: includes/helpers/localization.php:290
+msgid "Payment method:"
+msgstr "Betalingsmetode:"
+
+#: includes/helpers/localization.php:298
 msgid "Store Language"
 msgstr "Sprog"
 
-#: includes/helpers/localization.php:273
+#: includes/helpers/localization.php:299
 msgid "Danish"
 msgstr "Dansk"
 
-#: includes/helpers/localization.php:274
+#: includes/helpers/localization.php:300
 msgid "German"
 msgstr "Tysk"
 
-#: includes/helpers/localization.php:275
+#: includes/helpers/localization.php:301
 msgid "English"
 msgstr "Engelsk"
 
-#: includes/helpers/localization.php:276
+#: includes/helpers/localization.php:302
 msgid "Faroese"
 msgstr "Færøsk"
 
-#: includes/helpers/localization.php:277
+#: includes/helpers/localization.php:303
 msgid "French"
 msgstr "Fransk"
 
-#: includes/helpers/localization.php:278
+#: includes/helpers/localization.php:304
 msgid "Norwegian"
 msgstr "Norsk"
 
-#: includes/helpers/localization.php:279
+#: includes/helpers/localization.php:305
 msgid "Dutch"
 msgstr "Hollandsk"
 
-#: includes/helpers/localization.php:280
+#: includes/helpers/localization.php:306
 msgid "Swedish"
 msgstr "Svensk"
 
 #. translators: Fee line item name shown on the order
-#: includes/helpers/order.php:29
+#: includes/helpers/order.php:48
+#: includes/helpers/order.php:69
 msgid "Payment fee"
 msgstr "Kortgebyr"
 
 #: includes/helpers/subscription.php:118
-msgid ""
-"Automatically completing order status due to successful recurring payment"
-msgstr ""
-"Automatisk markér ordrer som gennemført ved successfuld abonnementsbetaling"
+msgid "Automatically completing order status due to successful recurring payment"
+msgstr "Automatisk markér ordrer som gennemført ved successfuld abonnementsbetaling"
+
+#: includes/methods/abstract.php:74
+msgid "PensoPay Subscription ID"
+msgstr "PensoPay Abonnements-ID"
+
+#: includes/methods/abstract.php:102
+msgid "A \"PensoPay Subscription ID\" value is required."
+msgstr "Der kræves en værdi for \"PensoPay Abonnements-ID\"."
+
+#. translators: 1: previous pensopay subscription id, 2: new pensopay subscription id
+#: includes/methods/abstract.php:119
+#, php-format
+msgid "PensoPay Subscription ID changed from %1$s to %2$s. The stored mandate was cleared."
+msgstr "PensoPay Abonnements-ID ændret fra %1$s til %2$s. Det gemte mandat blev fjernet."
+
+#. translators: %s: comma-separated list of order numbers, e.g. "#123, #124"
+#: includes/methods/abstract.php:128
+#, php-format
+msgid "Unpaid renewal orders updated: %s."
+msgstr "Ubetalte fornyelsesordrer opdateret: %s."
+
+#. translators: 1: previous pensopay subscription id, 2: new pensopay subscription id
+#: includes/methods/abstract.php:167
+#, php-format
+msgid "PensoPay Subscription ID changed from %1$s to %2$s on the subscription. This order now uses the new ID and its stored mandate was cleared."
+msgstr "PensoPay Abonnements-ID ændret fra %1$s til %2$s på abonnementet. Denne ordre bruger nu det nye ID, og det gemte mandat blev fjernet."
+
+#. translators: 1: pensopay subscription id entered by the admin, 2: gateway error message
+#: includes/methods/abstract.php:201
+#, php-format
+msgid "PensoPay Subscription ID %1$s could not be verified on your pensopay account: %2$s"
+msgstr "PensoPay Abonnements-ID %1$s kunne ikke verificeres på din pensopay-konto: %2$s"
+
+#. translators: %s: pensopay subscription id entered by the admin
+#: includes/methods/abstract.php:212
+#, php-format
+msgid "No subscription with PensoPay Subscription ID %s was found on your pensopay account."
+msgstr "Der blev ikke fundet noget abonnement med PensoPay Abonnements-ID %s på din pensopay-konto."
+
+#. translators: %s: order id sent to pensopay
+#: includes/methods/abstract.php:288
+#, php-format
+msgid "pensopay payment created with order ID %s (payment method changed or a previous payment exists)."
+msgstr "pensopay-betaling oprettet med ordre-ID %s (betalingsmetoden blev ændret, eller der findes allerede en betaling)."
 
 #. translators: %s: order id
-#: includes/methods/abstract.php:116
+#: includes/methods/abstract.php:295
 #, php-format
 msgid "Invalid payment link received from API for order -parent- #%1$s"
 msgstr "Ugyldigt betalingslink modtaget fra API til overordnet ordre- #%1$s"
 
 #. translators: %s: order id
-#: includes/methods/abstract.php:151
+#: includes/methods/abstract.php:329
 #, php-format
 msgid "No transaction ID found for order: %s"
 msgstr "Intet transaktions-id blev fundet for ordre: %s"
 
 #. translators: %s: refunded amount
-#: includes/methods/abstract.php:161
+#: includes/methods/abstract.php:339
 #, php-format
 msgid "Order refunded successfully. Refunded amount: %s"
 msgstr "Ordren refunderes. Refunderet beløb: %s"
 
-#: includes/methods/abstract.php:164
+#: includes/methods/abstract.php:342
 msgid "Order is in invalid state for refund."
 msgstr ""
 
 #. translators: %s: gateway callback event name
-#: includes/methods/abstract.php:353
+#: includes/methods/abstract.php:572
 #, php-format
 msgid "pensopay reported a failed/declined payment event (%s) for this order."
-msgstr ""
-"pensopay rapporterede en mislykket/afvist betalingshændelse (%s) for denne "
-"ordre."
+msgstr "pensopay rapporterede en mislykket/afvist betalingshændelse (%s) for denne ordre."
 
 #. translators: %s: transaction id
-#: includes/methods/abstract.php:442
+#: includes/methods/abstract.php:658
 #, php-format
 msgid "Payment authorized. Transaction ID: %s"
 msgstr "Betaling autoriseret. Transaktions ID: %s"
 
 #. translators: %1$s: captured amount, %2$s: transaction id
-#: includes/methods/abstract.php:524
+#: includes/methods/abstract.php:772
 #, php-format
 msgid "Payment captured. Amount: %1$s. Transaction ID: %2$s"
 msgstr "Betaling hævet. Beløb: %1$s. Transaktions-id: %2$s"
 
 #. translators: %s: order number
-#: includes/methods/abstract.php:981
+#: includes/methods/abstract.php:1246
 #, php-format
-msgid ""
-"pensopay: order %s has no linked pensopay payment to capture (the renewal "
-"was never charged). No action taken."
+msgid "pensopay: order %s has no linked pensopay payment to capture (the renewal was never charged). No action taken."
 msgstr ""
 
 #. translators: %s: captured amount
-#: includes/methods/abstract.php:997
+#: includes/methods/abstract.php:1262
 #, php-format
 msgid "Payment captured automatically. Captured amount: %s"
 msgstr "Betaling er trukket automatisk. Hævet beløb: %s"
 
 #. translators: 1: order number, 2: payment state
-#: includes/methods/abstract.php:1004
+#: includes/methods/abstract.php:1269
 #, php-format
-msgid ""
-"Action: \"capture\", is not allowed for order #%1$s, with state \"%2$s\""
+msgid "Action: \"capture\", is not allowed for order #%1$s, with state \"%2$s\""
 msgstr ""
 
-#: includes/methods/abstract.php:1011
+#: includes/methods/abstract.php:1276
 msgid "Capture failed"
 msgstr "Trækning af beløb mislykkedes"
 
-#: includes/methods/abstract.php:1056
+#: includes/methods/abstract.php:1320
 msgid "pensopay: Subscription cancelled on gateway."
 msgstr "Abonnement annulleret i pensopay gateway"
 
@@ -723,23 +766,25 @@ msgstr ""
 msgid "Pay with GooglePay"
 msgstr ""
 
-#: includes/methods/klarna.php:14 includes/methods/klarna.php:44
-msgid "Klarna Payments"
+#: includes/methods/klarna.php:14
+#: includes/methods/klarna.php:43
+msgid "Klarna"
 msgstr "Klarna"
 
 #: includes/methods/klarna.php:22
-msgid "Accept Klarna Payments through pensopay"
-msgstr "Modtag Klarna-betalinger med pensopay"
+msgid "Accept Klarna payments through pensopay"
+msgstr "Modtag Klarna betalinger med pensopay"
 
-#: includes/methods/klarna.php:36
-msgid "Enable Klarna Payments"
+#: includes/methods/klarna.php:35
+msgid "Enable Klarna"
 msgstr "Aktivér Klarna"
 
-#: includes/methods/klarna.php:51
-msgid "Pay with Klarna Payments"
+#: includes/methods/klarna.php:50
+msgid "Pay with Klarna"
 msgstr "Betal med Klarna"
 
-#: includes/methods/mobilepay.php:14 includes/methods/mobilepay.php:43
+#: includes/methods/mobilepay.php:14
+#: includes/methods/mobilepay.php:43
 msgid "MobilePay"
 msgstr "MobilePay"
 
@@ -755,7 +800,8 @@ msgstr "Aktivér MobilePay"
 msgid "Betal med MobilePay"
 msgstr "Betal med MobilePay"
 
-#: includes/methods/multibanco.php:14 includes/methods/multibanco.php:43
+#: includes/methods/multibanco.php:14
+#: includes/methods/multibanco.php:43
 msgid "Multibanco"
 msgstr "Multibanco"
 
@@ -771,7 +817,8 @@ msgstr "Aktivér Multibanco"
 msgid "Pay with Multibanco"
 msgstr "Betal med Multibanco"
 
-#: includes/methods/paypal.php:14 includes/methods/paypal.php:43
+#: includes/methods/paypal.php:14
+#: includes/methods/paypal.php:43
 msgid "PayPal"
 msgstr "PayPal"
 
@@ -804,7 +851,8 @@ msgstr "Aktivér Bancontact"
 msgid "Pay with Bancontact"
 msgstr "Betal med Bancontact"
 
-#: includes/methods/stripe-billie.php:14 includes/methods/stripe-billie.php:43
+#: includes/methods/stripe-billie.php:14
+#: includes/methods/stripe-billie.php:43
 msgid "Billie"
 msgstr "Billie"
 
@@ -820,7 +868,8 @@ msgstr "Aktivér Billie"
 msgid "Pay with Billie"
 msgstr "Betal med Billie"
 
-#: includes/methods/stripe-blik.php:14 includes/methods/stripe-blik.php:43
+#: includes/methods/stripe-blik.php:14
+#: includes/methods/stripe-blik.php:43
 msgid "BLIK"
 msgstr "BLIK"
 
@@ -836,7 +885,8 @@ msgstr "Aktivér BLIK"
 msgid "Pay with BLIK"
 msgstr "Betal med BLIK"
 
-#: includes/methods/stripe-ideal.php:14 includes/methods/stripe-ideal.php:52
+#: includes/methods/stripe-ideal.php:14
+#: includes/methods/stripe-ideal.php:52
 msgid "iDEAL | Wero"
 msgstr "iDEAL | Wero"
 
@@ -869,23 +919,8 @@ msgstr "Aktivér Kakao Pay betalinger"
 msgid "Pay with Kakao Pay"
 msgstr "Betal med Kakao Pay"
 
-#: includes/methods/stripe-klarna.php:14 includes/methods/stripe-klarna.php:52
-msgid "Klarna"
-msgstr "Klarna"
-
-#: includes/methods/stripe-klarna.php:22
-msgid "Accept Klarna payments through pensopay"
-msgstr "Modtag Klarna betalinger med pensopay"
-
-#: includes/methods/stripe-klarna.php:44
-msgid "Enable Klarna"
-msgstr "Aktivér Klarna"
-
-#: includes/methods/stripe-klarna.php:59
-msgid "Pay with Klarna"
-msgstr "Betal med Klarna"
-
-#: includes/methods/stripe-mbway.php:14 includes/methods/stripe-mbway.php:43
+#: includes/methods/stripe-mbway.php:14
+#: includes/methods/stripe-mbway.php:43
 msgid "MB WAY"
 msgstr "MB WAY"
 
@@ -918,7 +953,8 @@ msgstr "Aktivér Naver Pay"
 msgid "Pay with Naver Pay"
 msgstr "Betal med Naver Pay"
 
-#: includes/methods/stripe-payco.php:14 includes/methods/stripe-payco.php:43
+#: includes/methods/stripe-payco.php:14
+#: includes/methods/stripe-payco.php:43
 msgid "PAYCO"
 msgstr "PAYCO"
 
@@ -951,7 +987,8 @@ msgstr "Aktivér Przelewy24"
 msgid "Pay with Przelewy24"
 msgstr "Betal med Przelewy24"
 
-#: includes/methods/stripe-sepa.php:14 includes/methods/stripe-sepa.php:43
+#: includes/methods/stripe-sepa.php:14
+#: includes/methods/stripe-sepa.php:43
 msgid "SEPA Direct Debit"
 msgstr "SEPA Direct Debit"
 
@@ -967,7 +1004,8 @@ msgstr "Aktivér SEPA Direct Debit"
 msgid "Pay with SEPA Direct Debit"
 msgstr "Betal med SEPA Direct Debit"
 
-#: includes/methods/stripe-twint.php:14 includes/methods/stripe-twint.php:43
+#: includes/methods/stripe-twint.php:14
+#: includes/methods/stripe-twint.php:43
 msgid "TWINT"
 msgstr "TWINT"
 
@@ -983,7 +1021,8 @@ msgstr "Aktivér TWINT"
 msgid "Pay with TWINT"
 msgstr "Betal med TWINT"
 
-#: includes/methods/swish.php:14 includes/methods/swish.php:43
+#: includes/methods/swish.php:14
+#: includes/methods/swish.php:43
 msgid "Swish"
 msgstr "Swish"
 
@@ -1019,7 +1058,8 @@ msgstr "ViaBill"
 msgid "Pay with ViaBill"
 msgstr "Betal med ViaBill"
 
-#: includes/methods/vippsepayment.php:14 includes/methods/vippsepayment.php:43
+#: includes/methods/vippsepayment.php:14
+#: includes/methods/vippsepayment.php:43
 msgid "Vipps MobilePay"
 msgstr "Vipps MobilePay"
 
@@ -1035,7 +1075,8 @@ msgstr "Aktivér Vipps MobilePay"
 msgid "Pay with Vipps MobilePay"
 msgstr "Betal med Vipps MobilePay"
 
-#: includes/methods/vippspsp.php:14 includes/methods/vippspsp.php:43
+#: includes/methods/vippspsp.php:14
+#: includes/methods/vippspsp.php:43
 msgid "Vipps"
 msgstr "Vipps"
 
@@ -1063,7 +1104,6 @@ msgstr "Hej %s,"
 msgid "Thank you for your order."
 msgstr "Tak for din ordre."
 
-#. translators: %s: Payment link to pay the order
 #: templates/woocommerce/emails/customer-pensopay-payment-link.php:31
 msgid "Click the button below to pay and complete your order."
 msgstr "Klik på knappen nedenfor for at betale og fuldføre din ordre."
@@ -1072,15 +1112,16 @@ msgstr "Klik på knappen nedenfor for at betale og fuldføre din ordre."
 msgid "Pay for your order"
 msgstr "Betal din ordre"
 
+#: templates/woocommerce/emails/customer-pensopay-payment-link.php:67
+#: templates/woocommerce/emails/plain/customer-pensopay-payment-link.php:55
+msgid "Thanks for shopping with us."
+msgstr "Tak fordi du handlede hos os."
+
+#. translators: %s: Payment link to pay the order
 #: templates/woocommerce/emails/plain/customer-pensopay-payment-link.php:30
 #, php-format
 msgid "Use the following link to pay and complete your order: %s"
 msgstr "Benyt følgende link for at betale og fuldføre din ordre: %s"
-
-#: templates/woocommerce/emails/customer-pensopay-payment-link.php:56
-#: templates/woocommerce/emails/plain/customer-pensopay-payment-link.php:55
-msgid "Thanks for shopping with us."
-msgstr "Tak fordi du handlede hos os."
 
 #: views/html-order-actions.php:12
 msgid "Current payment state"
@@ -1090,7 +1131,8 @@ msgstr "Nuværende transaktionsstatus"
 msgid "Actions"
 msgstr "Handlinger"
 
-#: views/html-order-actions.php:25 views/html-order-actions.php:66
+#: views/html-order-actions.php:25
+#: views/html-order-actions.php:66
 msgid "You are about to CAPTURE this payment"
 msgstr "Du er ved at TRÆKKE denne betaling"
 
@@ -1170,239 +1212,18 @@ msgstr "Emne"
 
 #: views/html-order-table-transaction-data.php:47
 #: views/html-subscription-table-transaction-data.php:35
-msgid ""
-"NB: The transaction data is served from cached results. Click to view the "
-"order and update the cached data."
-msgstr ""
-"NB: Transaktions-dataen vises fra et cache resultat. Klik på ordren for at "
-"opdatere den cachede data."
+msgid "NB: The transaction data is served from cached results. Click to view the order and update the cached data."
+msgstr "NB: Transaktions-dataen vises fra et cache resultat. Klik på ordren for at opdatere den cachede data."
 
 #: views/html-order-table-transaction-data.php:49
 #: views/html-subscription-table-transaction-data.php:37
 msgid "Cached"
 msgstr "Cached"
 
-#: includes/methods/abstract.php
-msgid "PensoPay Subscription ID"
-msgstr "PensoPay Abonnements-ID"
+#: includes/methods/abstract.php:811
+msgid "No initial payment due (free trial). The payment mandate is stored and the first charge will be made at the next renewal."
+msgstr "Ingen startbetaling (gratis prøveperiode). Betalingsmandatet er gemt, og den første betaling trækkes ved næste fornyelse."
 
-#: includes/methods/abstract.php
-msgid "A \"PensoPay Subscription ID\" value is required."
-msgstr "Der kræves en værdi for \"PensoPay Abonnements-ID\"."
-
-#. translators: 1: previous pensopay subscription id, 2: new pensopay subscription id
-#: includes/methods/abstract.php
-#, php-format
-msgid ""
-"PensoPay Subscription ID changed from %1$s to %2$s. The stored mandate was "
-"cleared."
-msgstr ""
-"PensoPay Abonnements-ID ændret fra %1$s til %2$s. Det gemte mandat blev "
-"fjernet."
-
-#. translators: %s: comma-separated list of order numbers, e.g. "#123, #124"
-#: includes/methods/abstract.php
-#, php-format
-msgid "Unpaid renewal orders updated: %s."
-msgstr "Ubetalte fornyelsesordrer opdateret: %s."
-
-#. translators: 1: previous pensopay subscription id, 2: new pensopay subscription id
-#: includes/methods/abstract.php
-#, php-format
-msgid ""
-"PensoPay Subscription ID changed from %1$s to %2$s on the subscription. This "
-"order now uses the new ID and its stored mandate was cleared."
-msgstr ""
-"PensoPay Abonnements-ID ændret fra %1$s til %2$s på abonnementet. Denne "
-"ordre bruger nu det nye ID, og det gemte mandat blev fjernet."
-
-#. translators: 1: pensopay subscription id entered by the admin, 2: gateway error message
-#: includes/methods/abstract.php
-#, php-format
-msgid ""
-"PensoPay Subscription ID %1$s could not be verified on your pensopay account: "
-"%2$s"
-msgstr ""
-"PensoPay Abonnements-ID %1$s kunne ikke verificeres på din pensopay-konto: "
-"%2$s"
-
-#. translators: %s: pensopay subscription id entered by the admin
-#: includes/methods/abstract.php
-#, php-format
-msgid ""
-"No subscription with PensoPay Subscription ID %s was found on your pensopay "
-"account."
-msgstr ""
-"Der blev ikke fundet noget abonnement med PensoPay Abonnements-ID %s på din "
-"pensopay-konto."
-
-#: includes/helpers/localization.php
-msgid "Payment method"
-msgstr "Betalingsmetode"
-
-#: includes/helpers/localization.php
-msgid "Payment method:"
-msgstr "Betalingsmetode:"
-
-#~ msgid "VippsMobilePay ePayment"
-#~ msgstr "VippsMobilePay"
-
-#~ msgid "Accept VippsMobilePay ePayment payments through pensopay"
-#~ msgstr "Modtag VippsMobilePay-betalinger med pensopay"
-
-#~ msgid "Enable VippsMobilePay ePayment"
-#~ msgstr "Aktivér VippsMobilePay"
-
-#~ msgid "Pay with VippsMobilePay ePayment"
-#~ msgstr "Betal med VippsMobilePay"
-
-#, php-format
-#~ msgid ""
-#~ "Subscription renewal declined by the gateway (state: %1$s). Payment ID: "
-#~ "%2$s"
-#~ msgstr ""
-#~ "Abonnementsfornyelsen blev afvist af betalingsgatewayen (status: %1$s). "
-#~ "Betalings-ID: %2$s"
-
-#, php-format
-#~ msgid ""
-#~ "Renewal payment created, awaiting authorization (state: %1$s). Payment "
-#~ "ID: %2$s"
-#~ msgstr ""
-#~ "Fornyelsesbetaling oprettet, afventer godkendelse (status: %1$s). "
-#~ "Betalings-ID: %2$s"
-
-#, php-format
-#~ msgid ""
-#~ "Subscription renewal capture declined by the acquirer. Payment ID: %1$s. "
-#~ "Reason: %2$s"
-#~ msgstr ""
-#~ "Abonnementsfornyelsens hævning blev afvist af indløseren. Betalings-ID: "
-#~ "%1$s. Årsag: %2$s"
-
-#, php-format
-#~ msgid ""
-#~ "Renewal payment authorized, awaiting capture confirmation. Payment ID: %s"
-#~ msgstr ""
-#~ "Fornyelsesbetaling godkendt, afventer bekræftelse af hævningen. Betalings-"
-#~ "ID: %s"
-
-#, php-format
-#~ msgid "Renewal payment confirmed with the gateway. Payment ID: %s"
-#~ msgstr ""
-#~ "Fornyelsesbetaling bekræftet hos betalingsgatewayen. Betalings-ID: %s"
-
-#, php-format
-#~ msgid ""
-#~ "ACTION REQUIRED: pensopay has not reported an outcome for this renewal "
-#~ "payment. Payment ID: %1$s. Gateway state: %2$s. No further automatic "
-#~ "checks will run. Confirm the payment in the pensopay dashboard and "
-#~ "resolve this order manually."
-#~ msgstr ""
-#~ "HANDLING PÅKRÆVET: pensopay har ikke rapporteret et resultat for denne "
-#~ "fornyelsesbetaling. Betalings-ID: %1$s. Gateway-status: %2$s. Der køres "
-#~ "ikke flere automatiske kontroller. Bekræft betalingen i pensopay-"
-#~ "dashboardet, og afslut denne ordre manuelt."
-
-#~ msgid "unknown"
-#~ msgstr "ukendt"
-
-#, php-format
-#~ msgid "Payment captured. Amount: %1$s %2$s. Transaction ID: %3$s"
-#~ msgstr "Betaling hævet. Beløb: %1$s %2$s. Transaktions-id: %3$s"
-
-#~ msgid "Failed to capture subscription payment"
-#~ msgstr "Mislykket trækning af abonnementsbetaling"
-
-#~ msgid "Subscription payment captured successfully"
-#~ msgstr "Abonnementsbetaling hævet"
-
-#~ msgid "Failed to authorize subscription payment"
-#~ msgstr "Mislykket abonnementsbetaling"
-
-#~ msgid "Refund failed"
-#~ msgstr "Refundering mislykkedes"
-
-#~ msgid "Cancel failed"
-#~ msgstr "Annullering mislykkedes"
-
-#, fuzzy
-#~ msgid "Swish (Stripe)"
-#~ msgstr "Swish (pensopay)"
-
-#, fuzzy
-#~ msgid "Accept Swish payments through Stripe via pensopay"
-#~ msgstr "Accepter Swish-betalinger gennem pensopay"
-
-#, fuzzy
-#~ msgid "Enable Swish (Stripe)"
-#~ msgstr "Aktiver Swish"
-
-#, fuzzy
-#~| msgid "Pay with Swish"
-#~ msgid "Pay with Swish via Stripe"
-#~ msgstr "Betal med Swish"
-
-#~ msgid "Autocapture settings"
-#~ msgstr "Autocapture-indstillinger"
-
-#, php-format
-#~ msgid ""
-#~ "An error occurred. For more information check out the <strong>%s</strong> "
-#~ "logs inside <strong>WooCommerce -> System Status -> Logs</strong>."
-#~ msgstr ""
-#~ "Der opstod en fejl. For mere information, gå til logfilen <strong>%s</"
-#~ "strong> i <strong>WooCommerce -> System status -> Logs</strong>."
-
-#~ msgid "Order does not need payment"
-#~ msgstr "Ordren behøver ikke betaling"
-
-#, fuzzy
-#~ msgid "ANYDAY Split (pensopay)"
-#~ msgstr "ANYDAY Split (pensopay)"
-
-#, fuzzy
-#~ msgid "ApplePay (pensopay)"
-#~ msgstr "ApplePay (pensopay)"
-
-#, fuzzy
-#~ msgid "Klarna Payments (pensopay)"
-#~ msgstr "Klarna Payments (pensopay)"
-
-#, fuzzy
-#~ msgid "MobilePay (pensopay)"
-#~ msgstr "MobilePay (pensopay)"
-
-#, fuzzy
-#~ msgid "ViaBill (pensopay)"
-#~ msgstr "ViaBill (pensopay)"
-
-#~ msgid "Payment ID"
-#~ msgstr "Betalings-ID"
-
-#, fuzzy
-#~ msgid ""
-#~ "Get your private key from your pensopay account. The private key is used "
-#~ "to validate the callback"
-#~ msgstr ""
-#~ "Få din private nøgle fra din pensopay-konto. Den private nøgle bruges til "
-#~ "at validere tilbagekaldelsen"
-
-#~ msgid "Italian"
-#~ msgstr "Italiensk"
-
-#~ msgid "Spanish"
-#~ msgstr "Spansk"
-
-#~ msgid "Polish"
-#~ msgstr "Polsk"
-
-#~ msgid "Auto Currency"
-#~ msgstr "Automatisk valuta"
-
-#~ msgid ""
-#~ "Automatically checks out with the order currency. This setting overwrites "
-#~ "the \"Fixed Currency\" setting."
-#~ msgstr ""
-#~ "Vælger automatisk den valuta, der er tilknyttet ordren. Denne indstilling "
-#~ "overskriver \"Fast valuta\"-indstillingen."
+#: includes/methods/creditcard.php:89
+msgid "No payment due for this renewal; marked as paid without charging the card."
+msgstr "Ingen betaling for denne fornyelse; markeret som betalt uden at trække på kortet."

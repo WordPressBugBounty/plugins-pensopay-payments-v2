@@ -87,6 +87,18 @@ class Pensopay_Api_Subscription extends Pensopay_Api_Transaction {
 	 * @throws Exception
 	 */
 	public function authorize( $order_id, $amount, $autocapture = false ) {
+		// The gateway rejects 0-amount payments, and a rejected POST below fails the order
+		// and throws. Callers decide how to settle an order with nothing due; never send it.
+		if ( (int) $amount <= 0 ) {
+			Pensopay_Payments_V2_Logger::log( sprintf(
+				'Skipping subscription authorization for order #%d: amount %d is not positive.',
+				$order_id,
+				(int) $amount
+			) );
+
+			return '';
+		}
+
 		$order = wc_get_order( $order_id );
 
 		// Resolve the V2 subscription id via the recovery chain (a V1-origin renewal lacks it).

@@ -80,11 +80,21 @@ class Pensopay_Payments_V2_Methods_Creditcard extends Pensopay_Payments_V2_Metho
 
 	public function scheduled_subscription_payment( $amount_to_charge, WC_Order $order ) {
 		if ( ( $order->get_payment_method() === $this->id ) && $order->needs_payment() ) {
+			$amount = (int) Pensopay_Payments_V2_Helpers_Price::multiply_price( $amount_to_charge, $order->get_currency() );
+
+			// Nothing to charge (e.g. a 100% coupon renewal): the gateway rejects 0-amount
+			// payments, so settle the renewal locally instead of leaving it pending.
+			if ( $amount <= 0 ) {
+				$order->payment_complete();
+				$order->add_order_note( __( 'No payment due for this renewal; marked as paid without charging the card.', Pensopay_Payments_V2_Gateway::TEXT_DOMAIN ) );
+				return;
+			}
+
 			$transaction = Pensopay_Api_Transaction::from_order( $order );
 			$autocapture = Pensopay_Payments_V2_Helper_Utility::is_option_enabled( $this->get_autocapture_setting( $order ) );
 			$state       = $transaction->authorize(
 				$order->get_id(),
-				(int) Pensopay_Payments_V2_Helpers_Price::multiply_price( $amount_to_charge, $order->get_currency() ),
+				$amount,
 				$autocapture
 			);
 
